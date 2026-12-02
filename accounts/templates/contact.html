@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | NovaTrust Bank</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --navy: #142b45;
+    --navy-light: #243b56;
+    --cream: #f5f2e9;
+    --gold: #edb91e;
+    --white: #fff;
+    --gray: #777;
+}
+
+body {
+    background: var(--cream);
+    color: var(--navy);
+}
+
+/* NAVBAR */
+header {
+    background: var(--navy);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 27px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #142b45, #304f6d);
+    padding: 85px 8%;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #d9e1e9;
+    font-size: 14px;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* GENERAL */
+.section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 span {
+    color: #b58b16;
+}
+
+.section-heading p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* CONTACT CARDS */
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.contact-card {
+    background: white;
+    padding: 32px 22px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(20,43,69,.06);
+    transition: .3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(20,43,69,.12);
+}
+
+.contact-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    background: #fff5d8;
+    border-radius: 18px;
+    font-size: 28px;
+}
+
+.contact-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.contact-card p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+/* CONTACT FORM SECTION */
+.contact-section {
+    background: white;
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.contact-info h2 {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.contact-info h2 span {
+    color: #b58b16;
+}
+
+.contact-info > p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.info-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: center;
+}
+
+.info-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #fff5d8;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.info-item h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.info-item p {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+/* FORM */
+.contact-form {
+    background: var(--cream);
+    padding: 35px;
+    border-radius: 16px;
+}
+
+.contact-form h3 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(237,185,30,.12);
+}
+
+.form-group textarea {
+    height: 125px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.form-message {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    background: #fff5d8;
+    color: #765400;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* OFFICE HOURS */
+.hours-section {
+    text-align: center;
+}
+
+.hours-card {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(20,43,69,.06);
+}
+
+.hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 5px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.hours-row:last-child {
+    border: none;
+}
+
+.hours-row span:last-child {
+    color: #a77b00;
+    font-weight: 600;
+}
+
+/* CTA */
+.cta {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.cta h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: #d5deea;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.cta a {
+    display: inline-block;
+    padding: 13px 28px;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* FOOTER */
+footer {
+    background: #0c1e31;
+    color: #cbd3dc;
+    padding: 25px 8%;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        flex-direction: column;
+        padding: 25px 7%;
+        gap: 20px;
+        z-index: 100;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .contact-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-form {
+        padding: 25px 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .hours-row {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+
+    <a href="index.html" class="logo">
+        Nova<span>Trust</span>
+    </a>
+
+    <nav id="navbar">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'personal' %}">Personal Banking</a>
+        <a href="{% url 'bussiness' %}">Business Banking</a>
+        <a href="{% url 'contact' %}" class="active">Contact</a>
+        <a href="{% url 'login' %}">Login</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <h1>Contact <span>Us</span></h1>
+
+    <p>
+        We're always here to help you.
+        Get in touch with our team for any questions,
+        banking assistance or support.
+    </p>
+
+</section>
+
+<!-- CONTACT CARDS -->
+<section class="section">
+
+    <div class="section-heading">
+        <h2>Get In <span>Touch</span></h2>
+        <p>Choose the best way to connect with us.</p>
+    </div>
+
+    <div class="contact-cards">
+
+        <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h3>Our Location</h3>
+            <p>
+                NovaTrust Bank<br>
+                Main Office, Kerala, India
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <h3>Call Us</h3>
+            <p>
+                +91 00000 00000<br>
+                Monday - Saturday
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3>Email Us</h3>
+            <p>
+                support@novatrust.example<br>
+                We'll be happy to assist you.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT FORM -->
+<section class="section contact-section">
+
+    <div class="contact-wrapper">
+
+        <div class="contact-info">
+
+            <h2>Let's Start a <span>Conversation</span></h2>
+
+            <p>
+                Have a question or need assistance?
+                Fill out the contact form and our demo
+                support team will be ready to help.
+            </p>
+
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div>
+                    <h4>Office Address</h4>
+                    <p>Main Office, Kerala, India</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📧</div>
+                <div>
+                    <h4>Email Address</h4>
+                    <p>support@novatrust.example</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📱</div>
+                <div>
+                    <h4>Phone Number</h4>
+                    <p>+91 00000 00000</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">🕒</div>
+                <div>
+                    <h4>Working Hours</h4>
+                    <p>Monday - Saturday</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+        <div class="contact-form">
+
+            <h3>Send Us a Message</h3>
+
+            <form id="contactForm">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text"
+                               placeholder="Enter your name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email"
+                               placeholder="Enter your email"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel"
+                               placeholder="Enter your phone number"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select required>
+                            <option value="">Select Subject</option>
+                            <option>General Enquiry</option>
+                            <option>Account Support</option>
+                            <option>Online Banking</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Your Message</label>
+                    <textarea
+                        placeholder="Write your message here..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Send Message →
+                </button>
+
+                <div class="form-message" id="formMessage"></div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OFFICE HOURS -->
+<section class="section hours-section">
+
+    <div class="section-heading">
+        <h2>Office <span>Hours</span></h2>
+        <p>Our demo office schedule.</p>
+    </div>
+
+    <div class="hours-card">
+
+        <div class="hours-row">
+            <span>Monday - Friday</span>
+            <span>9:00 AM - 5:00 PM</span>
+        </div>
+
+        <div class="hours-row">
+            <span>Saturday</span>
+            <span>9:00 AM - 1:00 PM</span>
+        </div>
+
+        <div class="hours-row">
+            <span>Sunday</span>
+            <span>Closed</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta">
+
+    <h2>We're Here to Help You</h2>
+
+    <p>
+        Experience convenient and reliable digital banking
+        with NovaTrust.
+    </p>
+
+    <a href="login.html">Access Your Account →</a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 NovaTrust Bank. All Rights Reserved.</p>
+    <p>Designed for a banking website project.</p>
+</footer>
+
+<script>
+
+// MOBILE NAVBAR
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
+
+menuBtn.addEventListener("click", function() {
+    navbar.classList.toggle("show");
+});
+
+// CONTACT FORM DEMO
+document.getElementById("contactForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const formMessage = document.getElementById("formMessage");
+
+    formMessage.style.display = "block";
+    formMessage.textContent =
+        "Demo only: Backend is not connected yet. Your message has not been sent.";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Business Banking | NovaTrust Bank</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #f8f7f2;
+    color: #172c45;
+}
+
+/* NAVBAR */
+
+header {
+    background: #f5f2e9;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon { font-size: 38px; }
+
+.logo h2 {
+    font-size: 22px;
+    color: #243b56;
+}
+
+.logo span { color: #c49a35; }
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #c49a35;
+}
+
+.login-btn {
+    background: #687e98;
+    color: white !important;
+    padding: 11px 22px;
+    border-radius: 5px;
+}
+
+.menu-btn {
+    display: none;
+    background: #243b56;
+    color: white;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 5px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 430px;
+    background:
+    linear-gradient(90deg, rgba(8,25,46,.94),
+    rgba(8,25,46,.42)),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72")
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.35;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #e0e5eb;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    background: #edb91e;
+    color: #172c45;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #d5a00d;
+    transform: translateY(-3px);
+}
+
+/* COMMON */
+
+.section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #203953;
+}
+
+.section-title p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* INTRO */
+
+.intro {
+    background: #f5f2e9;
+    text-align: center;
+}
+
+.intro-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.intro-content p {
+    color: #777;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* SERVICES */
+
+.services { background: white; }
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: #f8f6ef;
+    padding: 32px 25px;
+    border-radius: 12px;
+    border: 1px solid #eee6d6;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.09);
+}
+
+.service-card .icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    color: #243b56;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CORPORATE */
+
+.corporate {
+    background: #eef2f6;
+}
+
+.corporate-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.corporate-image img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.corporate-content h2 {
+    font-size: 29px;
+    margin-bottom: 18px;
+}
+
+.corporate-content p {
+    color: #777;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+/* LOANS */
+
+.loans { background: white; }
+
+.loan-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.loan-card {
+    background: #f8f6ef;
+    text-align: center;
+    padding: 32px 22px;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.loan-card:hover {
+    transform: translateY(-7px);
+}
+
+.loan-card .icon { font-size: 40px; }
+
+.loan-card h3 {
+    margin: 15px 0;
+    color: #243b56;
+}
+
+.loan-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* DIGITAL BANKING */
+
+.digital {
+    background: #f5f2e9;
+    text-align: center;
+}
+
+.digital-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.digital-content p {
+    color: #777;
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* WHY US */
+
+.why {
+    background: #142b45;
+    color: white;
+}
+
+.why .section-title h2 { color: white; }
+
+.why .section-title p { color: #c5ced8; }
+
+.why-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.why-card {
+    text-align: center;
+    background: rgba(255,255,255,.07);
+    padding: 30px 20px;
+    border-radius: 12px;
+}
+
+.why-card .icon { font-size: 38px; }
+
+.why-card h3 {
+    color: #edb91e;
+    margin: 15px 0;
+}
+
+.why-card p {
+    color: #cbd3dd;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.cta {
+    background: #f5f2e9;
+    text-align: center;
+    padding: 65px 8%;
+}
+
+.cta h2 {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #777;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #10243a;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 { margin-bottom: 10px; }
+
+footer span { color: #edb91e; }
+
+footer p {
+    color: #c5ced8;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+
+    .menu-btn { display: block; }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: #f5f2e9;
+        flex-direction: column;
+        padding: 25px;
+        gap: 22px;
+    }
+
+    nav.active { display: flex; }
+
+    .service-container,
+    .loan-container,
+    .why-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .corporate-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .logo h2 { font-size: 18px; }
+
+    .hero {
+        min-height: 360px;
+        padding: 45px 6%;
+    }
+
+    .hero h1 { font-size: 30px; }
+
+    .section { padding: 55px 6%; }
+
+    .section-title h2 { font-size: 25px; }
+
+    .service-container,
+    .loan-container,
+    .why-container {
+        grid-template-columns: 1fr;
+    }
+
+    .corporate-image img { height: 240px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">🏦</div>
+
+        <div>
+            <h2>NovaTrust <span>Bank</span></h2>
+            <small>BANKING FOR YOUR FUTURE</small>
+        </div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="personal-banking.html">Personal Banking</a>
+        <a href="business-banking.html" class="active">Business Banking</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'login' %}" class="login-btn">Login</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Business Banking for a Better Tomorrow</h1>
+
+        <p>
+            Empower your business with smarter financial
+            solutions, convenient banking services and
+            digital innovation from NovaTrust Bank.
+        </p>
+
+        <a href="#services" class="btn">
+            Explore Services →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="section intro">
+
+    <div class="section-title">
+        <h2>Business Banking</h2>
+        <p>Supporting Your Business Growth</p>
+    </div>
+
+    <div class="intro-content">
+
+        <p>
+            NovaTrust Bank provides business banking solutions
+            designed to support entrepreneurs, startups and
+            established businesses.
+
+            We aim to simplify financial management through
+            convenient account services, payment solutions
+            and digital banking experiences.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- BUSINESS SERVICES -->
+
+<section class="section services" id="services">
+
+    <div class="section-title">
+        <h2>Our Business Services</h2>
+        <p>Financial solutions designed for your business</p>
+    </div>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <div class="icon">🏢</div>
+            <h3>Business Accounts</h3>
+            <p>
+                Manage your business finances with
+                convenient business account services.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">💳</div>
+            <h3>Payment Solutions</h3>
+            <p>
+                Explore convenient payment and
+                transaction management solutions.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">📊</div>
+            <h3>Cash Management</h3>
+            <p>
+                Organize business cash flow and
+                financial operations.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🌐</div>
+            <h3>Online Banking</h3>
+            <p>
+                Access business banking services
+                through digital platforms.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">📈</div>
+            <h3>Business Growth</h3>
+            <p>
+                Discover financial solutions
+                supporting business development.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🤝</div>
+            <h3>Business Support</h3>
+            <p>
+                Get assistance for your business
+                banking enquiries.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CORPORATE BANKING -->
+
+<section class="section corporate">
+
+    <div class="corporate-container">
+
+        <div class="corporate-image">
+            <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c"
+            alt="Corporate office">
+        </div>
+
+        <div class="corporate-content">
+
+            <h2>Corporate Banking</h2>
+
+            <p>
+                Our corporate banking solutions are designed
+                to support the financial needs of growing
+                organizations and established businesses.
+            </p>
+
+            <p>
+                Explore business accounts, payment services
+                and financial management solutions that
+                support your organization's operations.
+            </p>
+
+            <a href="#contact" class="btn">Contact Us →</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BUSINESS LOANS -->
+
+<section class="section loans">
+
+    <div class="section-title">
+        <h2>Business Financing Solutions</h2>
+        <p>Explore financing options for business needs</p>
+    </div>
+
+    <div class="loan-container">
+
+        <div class="loan-card">
+            <div class="icon">🏭</div>
+            <h3>Business Loan</h3>
+            <p>
+                Explore financing options for
+                business development and operations.
+            </p>
+        </div>
+
+        <div class="loan-card">
+            <div class="icon">🚀</div>
+            <h3>Startup Financing</h3>
+            <p>
+                Discover financing solutions
+                for eligible startup businesses.
+            </p>
+        </div>
+
+        <div class="loan-card">
+            <div class="icon">📦</div>
+            <h3>Working Capital</h3>
+            <p>
+                Explore financial support for
+                everyday business requirements.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DIGITAL BANKING -->
+
+<section class="section digital">
+
+    <div class="section-title">
+        <h2>Digital Business Banking</h2>
+        <p>Manage your business banking with convenience</p>
+    </div>
+
+    <div class="digital-content">
+
+        <p>
+            Experience convenient digital banking services
+            designed to help businesses manage their
+            financial activities.
+
+            Access account information, explore payments
+            and stay connected with your banking services
+            through digital platforms.
+        </p>
+
+        <a href="#contact" class="btn">Know More →</a>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section class="section why">
+
+    <div class="section-title">
+        <h2>Why Choose NovaTrust Bank?</h2>
+        <p>Your business deserves trusted banking support</p>
+    </div>
+
+    <div class="why-container">
+
+        <div class="why-card">
+            <div class="icon">🔒</div>
+            <h3>Secure Banking</h3>
+            <p>
+                Security-focused banking services
+                and digital experiences.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="icon">⚡</div>
+            <h3>Convenience</h3>
+            <p>
+                Convenient banking solutions
+                for everyday business activities.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="icon">🤝</div>
+            <h3>Customer Support</h3>
+            <p>
+                Customer-focused assistance
+                for business banking needs.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta" id="contact">
+
+    <h2>Let's Grow Your Business Together</h2>
+
+    <p>
+        Discover the right banking solutions
+        for your business with NovaTrust Bank.
+    </p>
+
+    <a href="{% url 'contact' %}" class="btn">
+        Get In Touch →
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>NovaTrust <span>Bank</span> 🏦</h2>
+
+    <p>Banking Made Simple, Future Made Brighter.</p>
+
+    <p>© 2026 NovaTrust Bank. All Rights Reserved.</p>
+
+</footer>
+
+
+<script>
+
+function toggleMenu() {
+
+    document.getElementById("navbar")
+    .classList.toggle("active");
+
+}
+
+</script>
+
+</body>
+</html>

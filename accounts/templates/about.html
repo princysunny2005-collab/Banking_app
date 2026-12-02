@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | NovaTrust Bank</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f7f2;
+    color: #172c45;
+}
+
+/* NAVBAR */
+
+header {
+    background: #f5f2e9;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 38px;
+}
+
+.logo h2 {
+    font-size: 22px;
+    color: #243b56;
+}
+
+.logo span {
+    color: #c49a35;
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+nav a:hover,
+nav a.active {
+    color: #c49a35;
+}
+
+.login-btn {
+    background: #687e98;
+    color: white !important;
+    padding: 11px 23px;
+    border-radius: 5px;
+}
+
+.menu-btn {
+    display: none;
+    background: #243b56;
+    color: white;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 5px;
+    font-size: 22px;
+}
+
+/* ABOUT HERO */
+
+.about-hero {
+    min-height: 350px;
+    background:
+    linear-gradient(rgba(10,28,50,0.85),
+                    rgba(10,28,50,0.85)),
+    url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab")
+    center/cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 50px 20px;
+}
+
+.about-hero h1 {
+    font-size: clamp(32px, 5vw, 45px);
+    margin-bottom: 15px;
+}
+
+.about-hero p {
+    color: #e0e5eb;
+    font-size: 15px;
+}
+
+.about-hero span {
+    color: #edb91e;
+}
+
+/* COMMON */
+
+.section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 31px;
+    color: #203953;
+}
+
+.section-title p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* WHO WE ARE */
+
+.who-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.who-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.who-content h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.who-content p {
+    color: #777;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.highlight {
+    color: #c49a35;
+    font-weight: 600;
+}
+
+/* MISSION VISION */
+
+.mission {
+    background: #eef2f6;
+}
+
+.mv-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.mv-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    border-left: 5px solid #c49a35;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.mv-card:hover {
+    transform: translateY(-7px);
+}
+
+.mv-card .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.mv-card h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+    color: #243b56;
+}
+
+.mv-card p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.9;
+}
+
+/* CORE VALUES */
+
+.values {
+    background: white;
+}
+
+.values-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.value-card {
+    padding: 30px 20px;
+    background: #f8f6ef;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.value-card:hover {
+    transform: translateY(-8px);
+}
+
+.value-card .icon {
+    font-size: 38px;
+}
+
+.value-card h3 {
+    margin: 15px 0 10px;
+    color: #243b56;
+}
+
+.value-card p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.8;
+}
+
+/* WHY CHOOSE US */
+
+.why {
+    background: #142b45;
+    color: white;
+}
+
+.why .section-title h2 {
+    color: white;
+}
+
+.why .section-title p {
+    color: #c5ced8;
+}
+
+.why-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.why-card {
+    text-align: center;
+    padding: 25px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 12px;
+}
+
+.why-card .icon {
+    font-size: 38px;
+}
+
+.why-card h3 {
+    margin: 15px 0;
+    color: #edb91e;
+}
+
+.why-card p {
+    color: #d0d8e2;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* HIGHLIGHTS */
+
+.highlights {
+    background: #f5f2e9;
+}
+
+.highlight-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.highlight-box {
+    padding: 25px;
+}
+
+.highlight-box h2 {
+    font-size: 30px;
+    color: #c49a35;
+}
+
+.highlight-box p {
+    color: #777;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #10243a;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+footer span {
+    color: #edb91e;
+}
+
+footer p {
+    font-size: 12px;
+    color: #c5ced8;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+
+    .menu-btn {
+        display: block;
+        cursor: pointer;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: #f5f2e9;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .who-container {
+        grid-template-columns: 1fr;
+    }
+
+    .values-container,
+    .why-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+
+    .logo h2 {
+        font-size: 18px;
+    }
+
+    .about-hero {
+        min-height: 280px;
+    }
+
+    .about-hero h1 {
+        font-size: 30px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .section-title h2 {
+        font-size: 25px;
+    }
+
+    .mv-container,
+    .values-container,
+    .why-container {
+        grid-template-columns: 1fr;
+    }
+
+    .highlight-container {
+        grid-template-columns: 1fr;
+    }
+
+    .who-image img {
+        height: 250px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">🏦</div>
+
+        <div>
+            <h2>NovaTrust <span>Bank</span></h2>
+            <small>BANKING FOR YOUR FUTURE</small>
+        </div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="{% url 'personal' %}">Personal Banking</a>
+        <a href="{% url 'bussiness' %}">Business Banking</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'login' %}" class="login-btn">Login</a>
+    </nav>
+
+</header>
+
+
+<!-- ABOUT HERO -->
+
+<section class="about-hero">
+
+    <div>
+        <h1>About <span>NovaTrust Bank</span></h1>
+
+        <p>
+            Building Trust. Creating Opportunities.
+            Banking for a Brighter Future.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- WHO WE ARE -->
+
+<section class="section">
+
+    <div class="who-container">
+
+        <div class="who-image">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab"
+                 alt="Modern banking building">
+        </div>
+
+        <div class="who-content">
+
+            <h2>Who We Are</h2>
+
+            <p>
+                Welcome to <span class="highlight">NovaTrust Bank</span>,
+                where modern banking meets trust and innovation.
+            </p>
+
+            <p>
+                We are committed to providing convenient,
+                reliable and customer-focused banking services.
+                Our goal is to make banking simple and accessible
+                through modern digital solutions.
+            </p>
+
+            <p>
+                At NovaTrust Bank, we believe in building
+                long-term relationships with our customers
+                through transparency, reliability and service.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MISSION AND VISION -->
+
+<section class="section mission">
+
+    <div class="section-title">
+        <h2>Our Mission & Vision</h2>
+        <p>What drives us forward</p>
+    </div>
+
+    <div class="mv-container">
+
+        <div class="mv-card">
+
+            <div class="icon">🎯</div>
+
+            <h3>Our Mission</h3>
+
+            <p>
+                To deliver secure, convenient and innovative
+                banking services that help individuals and
+                businesses achieve their financial goals.
+            </p>
+
+        </div>
+
+        <div class="mv-card">
+
+            <div class="icon">🌟</div>
+
+            <h3>Our Vision</h3>
+
+            <p>
+                To become a trusted banking brand recognized
+                for innovation, customer satisfaction and
+                responsible financial services.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CORE VALUES -->
+
+<section class="section values">
+
+    <div class="section-title">
+
+        <h2>Our Core Values</h2>
+
+        <p>The principles that define us</p>
+
+    </div>
+
+    <div class="values-container">
+
+        <div class="value-card">
+            <div class="icon">🤝</div>
+            <h3>Trust</h3>
+            <p>
+                Building strong relationships through
+                honesty and transparency.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">🔒</div>
+            <h3>Security</h3>
+            <p>
+                Prioritizing the protection of customer
+                information and banking services.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">💡</div>
+            <h3>Innovation</h3>
+            <p>
+                Embracing modern technology to improve
+                the banking experience.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">⭐</div>
+            <h3>Excellence</h3>
+            <p>
+                Striving to provide quality service
+                and customer satisfaction.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">⚖️</div>
+            <h3>Integrity</h3>
+            <p>
+                Maintaining transparency and ethical
+                business practices.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">🌍</div>
+            <h3>Responsibility</h3>
+            <p>
+                Supporting responsible financial
+                growth and development.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section class="section why">
+
+    <div class="section-title">
+        <h2>Why Choose NovaTrust Bank?</h2>
+        <p>Your trust is our priority</p>
+    </div>
+
+    <div class="why-container">
+
+        <div class="why-card">
+            <div class="icon">🛡️</div>
+            <h3>Secure Banking</h3>
+            <p>
+                Security-focused digital banking
+                experience.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="icon">⚡</div>
+            <h3>Convenience</h3>
+            <p>
+                Access banking services with ease
+                and flexibility.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="icon">💬</div>
+            <h3>Customer Support</h3>
+            <p>
+                Customer-focused support and
+                assistance.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BANKING HIGHLIGHTS -->
+
+<section class="section highlights">
+
+    <div class="section-title">
+        <h2>Banking Highlights</h2>
+        <p>Our commitment to better banking</p>
+    </div>
+
+    <div class="highlight-container">
+
+        <div class="highlight-box">
+            <h2>24/7</h2>
+            <p>Digital Banking Access</p>
+        </div>
+
+        <div class="highlight-box">
+            <h2>100%</h2>
+            <p>Customer Focus</p>
+        </div>
+
+        <div class="highlight-box">
+            <h2>Smart</h2>
+            <p>Banking Solutions</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>NovaTrust <span>Bank</span> 🏦</h2>
+
+    <p>Banking Made Simple, Future Made Brighter.</p>
+
+    <p>© 2026 NovaTrust Bank. All Rights Reserved.</p>
+
+</footer>
+
+
+<script>
+
+function toggleMenu() {
+
+    document.getElementById("navbar")
+    .classList.toggle("active");
+
+}
+
+</script>
+
+</body>
+</html>

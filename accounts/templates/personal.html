@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Personal Banking | NovaTrust Bank</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #f8f7f2;
+    color: #172c45;
+}
+
+/* NAVBAR */
+
+header {
+    background: #f5f2e9;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon { font-size: 38px; }
+
+.logo h2 {
+    font-size: 22px;
+    color: #243b56;
+}
+
+.logo span { color: #c49a35; }
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+nav a:hover,
+nav a.active {
+    color: #c49a35;
+}
+
+.login-btn {
+    background: #687e98;
+    color: white !important;
+    padding: 11px 22px;
+    border-radius: 5px;
+}
+
+.menu-btn {
+    display: none;
+    background: #243b56;
+    color: white;
+    border: none;
+    padding: 8px 13px;
+    font-size: 22px;
+    border-radius: 5px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 390px;
+    background:
+    linear-gradient(90deg, rgba(10,28,50,.94),
+    rgba(10,28,50,.45)),
+    url("https://images.unsplash.com/photo-1444653614773-995cb1ef9efa")
+    center/cover;
+
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero h1 {
+    color: white;
+    font-size: clamp(32px, 5vw, 45px);
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #e0e5eb;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    background: #edb91e;
+    color: #172c45;
+    text-decoration: none;
+    padding: 13px 27px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #d5a00d;
+    transform: translateY(-3px);
+}
+
+/* COMMON SECTION */
+
+.section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #203953;
+}
+
+.section-title p {
+    color: #888;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* INTRODUCTION */
+
+.intro {
+    background: #f5f2e9;
+    text-align: center;
+}
+
+.intro-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.intro-content p {
+    color: #777;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* ACCOUNT CARDS */
+
+.accounts { background: white; }
+
+.account-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.account-card {
+    background: #f8f6ef;
+    padding: 30px 25px;
+    border-radius: 12px;
+    border: 1px solid #eee6d6;
+    transition: .3s;
+}
+
+.account-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.09);
+}
+
+.account-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.account-card h3 {
+    color: #243b56;
+    margin-bottom: 12px;
+}
+
+.account-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.learn-btn {
+    color: #a77e20;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* DIGITAL BANKING */
+
+.digital {
+    background: #eef2f6;
+}
+
+.digital-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.digital-image img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.digital-content h2 {
+    font-size: 29px;
+    margin-bottom: 18px;
+}
+
+.digital-content p {
+    color: #777;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* BENEFITS */
+
+.benefits { background: white; }
+
+.benefit-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.benefit-card {
+    background: #f8f6ef;
+    padding: 28px 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.benefit-card .icon { font-size: 38px; }
+
+.benefit-card h3 {
+    margin: 13px 0;
+    color: #243b56;
+}
+
+.benefit-card p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.cta {
+    background: #142b45;
+    text-align: center;
+    color: white;
+    padding: 65px 8%;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #ccd5df;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #10243a;
+    text-align: center;
+    color: white;
+    padding: 35px 15px;
+}
+
+footer h2 { margin-bottom: 10px; }
+
+footer span { color: #edb91e; }
+
+footer p {
+    color: #c5ced8;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .menu-btn {
+        display: block;
+        cursor: pointer;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: #f5f2e9;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    nav.active { display: flex; }
+
+    .account-container,
+    .benefit-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .logo h2 { font-size: 18px; }
+
+    .hero {
+        min-height: 350px;
+        padding: 45px 6%;
+    }
+
+    .hero h1 { font-size: 30px; }
+
+    .section { padding: 50px 6%; }
+
+    .section-title h2 { font-size: 25px; }
+
+    .account-container,
+    .benefit-container,
+    .digital-container {
+        grid-template-columns: 1fr;
+    }
+
+    .digital-image img { height: 240px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">🏦</div>
+        <div>
+            <h2>NovaTrust <span>Bank</span></h2>
+            <small>BANKING FOR YOUR FUTURE</small>
+        </div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="personal-banking.html" class="active">Personal Banking</a>
+        <a href="{% url 'bussiness' %}">Business Banking</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'login' %}" class="login-btn">Login</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Personal Banking Made Simple</h1>
+
+        <p>
+            Experience convenient and reliable banking
+            services designed around your everyday financial
+            needs. Your goals, our priority.
+        </p>
+
+        <a href="#accounts" class="btn">Explore Accounts →</a>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="section intro">
+    <div class="section-title">
+        <h2>Your Money. Your Future.</h2>
+        <p>Discover a smarter way to manage your finances</p>
+    </div>
+
+    <div class="intro-content">
+        <p>
+            At NovaTrust Bank, we offer personal banking
+            solutions designed to make managing your money
+            easier. From everyday savings to long-term
+            financial planning, discover services that
+            support your financial journey.
+        </p>
+    </div>
+</section>
+
+<!-- ACCOUNTS -->
+
+<section class="section accounts" id="accounts">
+
+    <div class="section-title">
+        <h2>Our Banking Services</h2>
+        <p>Choose the banking solution that suits your needs</p>
+    </div>
+
+    <div class="account-container">
+
+        <div class="account-card">
+            <div class="account-icon">💰</div>
+            <h3>Savings Account</h3>
+            <p>
+                Build your savings and plan for a
+                financially secure future with convenient
+                account management.
+            </p>
+            <a href="#contact" class="learn-btn">Learn More →</a>
+        </div>
+
+        <div class="account-card">
+            <div class="account-icon">💳</div>
+            <h3>Current Account</h3>
+            <p>
+                Manage your daily financial transactions
+                with a convenient banking solution.
+            </p>
+            <a href="#contact" class="learn-btn">Learn More →</a>
+        </div>
+
+        <div class="account-card">
+            <div class="account-icon">🏦</div>
+            <h3>Fixed Deposit</h3>
+            <p>
+                Explore fixed deposit options for
+                structured long-term financial planning.
+            </p>
+            <a href="#contact" class="learn-btn">Learn More →</a>
+        </div>
+
+        <div class="account-card">
+            <div class="account-icon">📱</div>
+            <h3>Mobile Banking</h3>
+            <p>
+                Experience convenient access to banking
+                services through digital platforms.
+            </p>
+            <a href="#digital" class="learn-btn">Learn More →</a>
+        </div>
+
+        <div class="account-card">
+            <div class="account-icon">💸</div>
+            <h3>Fund Transfers</h3>
+            <p>
+                Explore convenient ways to manage
+                and transfer funds.
+            </p>
+            <a href="#contact" class="learn-btn">Learn More →</a>
+        </div>
+
+        <div class="account-card">
+            <div class="account-icon">📊</div>
+            <h3>Financial Planning</h3>
+            <p>
+                Plan your financial goals with
+                organized banking solutions.
+            </p>
+            <a href="#contact" class="learn-btn">Learn More →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- DIGITAL BANKING -->
+
+<section class="section digital" id="digital">
+
+    <div class="digital-container">
+
+        <div class="digital-image">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+                 alt="Digital banking">
+        </div>
+
+        <div class="digital-content">
+            <h2>Bank Anytime, Anywhere</h2>
+
+            <p>
+                Discover convenient digital banking
+                experiences designed to make your
+                everyday banking easier.
+            </p>
+
+            <p>
+                Access account information, explore
+                banking services and stay connected
+                through digital banking platforms.
+            </p>
+
+            <a href="#contact" class="btn">Know More →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- BENEFITS -->
+
+<section class="section benefits">
+
+    <div class="section-title">
+        <h2>Benefits of Personal Banking</h2>
+        <p>Simple services for everyday financial needs</p>
+    </div>
+
+    <div class="benefit-container">
+
+        <div class="benefit-card">
+            <div class="icon">🔒</div>
+            <h3>Security</h3>
+            <p>Security-focused banking services and account protection.</p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="icon">⚡</div>
+            <h3>Convenience</h3>
+            <p>Access banking services through convenient channels.</p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="icon">🤝</div>
+            <h3>Support</h3>
+            <p>Customer-focused assistance for banking enquiries.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta" id="contact">
+    <h2>Start Your Banking Journey</h2>
+    <p>Explore NovaTrust Bank personal banking services.</p>
+    <a href="{% url 'contact' %}" class="btn">Contact Us →</a>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>NovaTrust <span>Bank</span> 🏦</h2>
+    <p>Banking Made Simple, Future Made Brighter.</p>
+    <p>© 2026 NovaTrust Bank. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar")
+    .classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

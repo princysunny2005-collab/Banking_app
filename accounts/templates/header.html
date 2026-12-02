@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaTrust Bank</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        .top-bar {
+            background: #071a36;
+            color: white;
+            padding: 10px 5%;
+            text-align: right;
+            font-size: 13px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 5%;
+            background: white;
+            box-shadow: 0 3px 12px #d9dfeb;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .logo h2 {
+            color: #102b50;
+            font-size: 23px;
+        }
+
+        .logo span {
+            color: #c69b36;
+        }
+
+        .logo p {
+            color: #555;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 23px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #102b50;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #c69b36;
+        }
+
+        .login-btn {
+            background: #102b50;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-btn:hover {
+            background: #c69b36;
+            color: #071a36;
+        }
+
+        .banner {
+            min-height: 430px;
+            display: flex;
+            align-items: center;
+            padding: 60px 7%;
+            color: white;
+
+            background:
+            linear-gradient(
+                90deg,
+                rgba(5, 22, 48, 0.92),
+                rgba(5, 22, 48, 0.15)
+            ),
+            url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .banner-content {
+            max-width: 560px;
+        }
+
+        .banner h1 {
+            font-size: 45px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .banner p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            background: #c69b36;
+            color: #071a36;
+            padding: 14px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .explore-btn:hover {
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .banner h1 {
+                font-size: 32px;
+            }
+
+            .banner {
+                min-height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        Customer Care: 1800-000-0000
+    </div>
+
+    <header>
+
+        <div class="logo">
+            <img
+                src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png"
+                alt="NovaTrust Bank Logo">
+
+            <div>
+                <h2>NovaTrust <span>Bank</span></h2>
+                <p>BANKING FOR YOUR FUTURE</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#personal">Personal Banking</a>
+            <a href="#business">Business Banking</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#login" class="login-btn">
+            Login
+        </a>
+
+    </header>
+
+    <section class="banner" id="about">
+
+        <div class="banner-content">
+            <h1>Banking Made Simple. Future Made Brighter.</h1>
+
+            <p>
+                Discover smarter banking solutions with NovaTrust Bank.
+                Manage your money, achieve your goals and experience
+                secure digital banking.
+            </p>
+
+            <a href="#personal" class="explore-btn">
+                Explore Banking →
+            </a>
+        </div>
+
+    </section>
+
+</body>
+</html>
